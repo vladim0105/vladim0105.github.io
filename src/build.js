@@ -19,6 +19,7 @@ const ROOT = path.join(import.meta.dirname, '..');
 const POSTS_DIR = path.join(ROOT, 'posts');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const SRC_DIR = import.meta.dirname;
+const STATIC_DIR = path.join(ROOT, 'static');
 
 // ===== Marked setup =====
 marked.use({
@@ -81,21 +82,20 @@ function build() {
   fs.mkdirSync(PUBLIC_DIR, { recursive: true });
   fs.mkdirSync(path.join(PUBLIC_DIR, 'posts'), { recursive: true });
 
-  // Styles
-  fs.copyFileSync(path.join(SRC_DIR, 'styles.css'), path.join(PUBLIC_DIR, 'styles.css'));
   copyFA();
 
-  // Static assets
-  for (const file of ['padded_cell.png']) {
-    const src = path.join(ROOT, file);
-    if (fs.existsSync(src)) fs.copyFileSync(src, path.join(PUBLIC_DIR, file));
+  // Static assets (copy everything from static/)
+  if (fs.existsSync(STATIC_DIR)) {
+    for (const file of fs.readdirSync(STATIC_DIR)) {
+      fs.copyFileSync(path.join(STATIC_DIR, file), path.join(PUBLIC_DIR, file));
+    }
   }
 
   // Index
   const indexContent = `<div class="blog-intro">
     <h1>${escHtml(config.title)}</h1>
     <p>${escHtml(config.description)}</p>
-    <img src="/padded_cell.png" alt="" class="intro-img">
+    <img src="/vladimir_padded_cell.png" alt="" class="intro-img">
   </div>
   ${postList(posts)}`;
 
@@ -174,7 +174,7 @@ if (process.argv.includes('--watch')) {
 
   startServer();
 
-  const watched = [POSTS_DIR, SRC_DIR].filter(fs.existsSync);
+  const watched = [POSTS_DIR, SRC_DIR, STATIC_DIR].filter(fs.existsSync);
   const watcher = watch(watched, { ignoreInitial: true });
 
   let debounce;
