@@ -33,6 +33,8 @@ function layout({ title, description, content, config, isPost = false }) {
   <nav>
     <a href="/" class="brand">${escHtml(config.title)}</a>
     <div class="nav-right">
+      <a href="https://github.com/vladim0105" class="x-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a href="https://x.com/vladim0105" class="x-link" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
       <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"></button>
     </div>
   </nav>

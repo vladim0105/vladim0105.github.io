@@ -85,6 +85,16 @@ nav {
 
 .theme-toggle:hover { color: var(--accent); }
 
+.x-link {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1;
+  text-decoration: none;
+  transition: color 0.12s;
+}
+
+.x-link:hover { color: var(--accent); }
+
 /* ===== Main ===== */
 main {
   max-width: var(--max-width);
