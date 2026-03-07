@@ -86,7 +86,7 @@ function build() {
   copyFA();
 
   // Static assets
-  for (const file of ['padded_cell.jpg']) {
+  for (const file of ['padded_cell.png']) {
     const src = path.join(ROOT, file);
     if (fs.existsSync(src)) fs.copyFileSync(src, path.join(PUBLIC_DIR, file));
   }
@@ -95,7 +95,7 @@ function build() {
   const indexContent = `<div class="blog-intro">
     <h1>${escHtml(config.title)}</h1>
     <p>${escHtml(config.description)}</p>
-    <img src="/padded_cell.jpg" alt="" class="intro-img">
+    <img src="/padded_cell.png" alt="" class="intro-img">
   </div>
   ${postList(posts)}`;
 
